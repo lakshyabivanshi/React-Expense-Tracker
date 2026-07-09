@@ -22,7 +22,6 @@ function ExpenseTracker() {
         setError(false);
         setLoading(true);
 
-
         const newExpense = { id: Date.now(), name: name.trim(), amount: Number(amount) };
 
         const updated = [...expenses, newExpense];
@@ -41,13 +40,14 @@ function ExpenseTracker() {
     };
 
     return (
-        <div className="p-8 max-w-2xl mx-auto border border-gray-300 mt-5">
+        <main className="p-8 max-w-2xl mx-auto border border-gray-300 mt-5">
             <h1 className="text-2xl text-center font-bold mb-6 uppercase">Expense Tracker</h1>
 
             <div className="flex flex-col md:flex-row gap-4 mb-8">
                 <div className="flex flex-col flex-grow w-full">
-                    <input type="text" className={`border p-2 text-[12px] ${error && !name ? 'border-2 border-red-500' : 'border-gray-300'}`}
-                        placeholder="Expense Name" value={name}
+                    <h2 className="text-sm font-semibold">Enter Expense Name</h2>
+                    <input type="text" className={`border-2 p-2 text-[12px] transition-colors duration-200 ${error && !name.trim() ? 'border-red-500' : 'border-gray-300'}`}
+                        placeholder="Ex. Room Rent" value={name}
                         onChange={(e) => {
                             setName(e.target.value)
                             if (error) setError(false);
@@ -59,8 +59,9 @@ function ExpenseTracker() {
                 </div>
 
                 <div className="flex flex-col w-full md:w-32">
-                    <input type="number" className={`border p-2 text-[12px] justify-center w-full md:w-32 ${error && !amount ? 'border-2 border-red-500' : 'border-gray-300'}`}
-                        placeholder="Expense Amount" value={amount} onChange={(e) => {
+                    <h2 className="text-sm font-semibold">Enter Amount (INR)</h2>
+                    <input type="number" className={`border-2 p-2 transition-colors duration-200 text-[12px] justify-center w-full md:w-32 ${error && !amount ? 'border-2 border-red-500' : 'border-gray-300'}`}
+                     value={amount} onChange={(e) => {
                             setAmount(e.target.value)
                             if (error) setError(false);
                         }} aria-label="Amount" />
@@ -83,15 +84,15 @@ function ExpenseTracker() {
                     <table className="w-full text-left">
                         <thead>
                             <tr className="border-b">
-                                <th className="py-2">Description</th>
-                                <th className="py-2">Amount</th>
+                                <th className="py-2 px-2">Description</th>
+                                <th className="py-2 px-2">Amount</th>
                             </tr>
                         </thead>
                         <tbody>
                             {expenses.map(ex => (
                                 <tr key={ex.id} className="border-b">
-                                    <td className="py-2">{ex.name}</td>
-                                    <td className="py-2">₹{ex.amount}</td>
+                                    <td className="py-2 px-2">{ex.name}</td>
+                                    <td className="py-2 px-2">₹{ex.amount}</td>
                                     <td className="py-2 text-right">
                                         <button onClick={() => handleDelete(ex.id)} className="text-sm text-red-600 font-bold hover:bg-red-700/20 p-1 rounded-2xl" aria-label="delete-button">Delete Expense</button>
                                     </td>
@@ -101,7 +102,7 @@ function ExpenseTracker() {
                     </table>
                 )}
             </div>
-        </div>
+        </main>
     );
 }
 
